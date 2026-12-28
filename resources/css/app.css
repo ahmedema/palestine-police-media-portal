@@ -1,0 +1,525 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+        -webkit-font-smoothing: auto;
+        text-rendering: optimizeLegibility;
+    }
+
+    body {
+        background-color: #FFFFFF;
+        color: #091322;
+        overflow-x: hidden;
+    }
+}
+
+.high-contrast-theme {
+    color: #091322;
+}
+
+.high-contrast-theme .text-gov-muted {
+    color: #334155 !important;
+}
+
+.high-contrast-theme .border-gov-border {
+    border-color: #CBD5E1 !important;
+}
+
+.high-contrast-theme .text-gov-gold {
+    color: #8C6B28 !important;
+}
+
+.high-contrast-theme .editorial-grade {
+    filter: contrast(1.12) saturate(0.95) brightness(0.97);
+}
+
+/* Police Crest Loader Animations */
+@keyframes loaderSpinSlow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes loaderSpinReverse {
+    0% { transform: rotate(360deg); }
+    100% { transform: rotate(0deg); }
+}
+
+@keyframes loaderPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+}
+
+@keyframes loaderBarSlide {
+    0% { transform: translateX(120%); }
+    100% { transform: translateX(-160%); }
+}
+
+.loader-ring-outer {
+    animation: loaderSpinSlow 1.6s linear infinite;
+}
+
+.loader-ring-inner {
+    animation: loaderSpinReverse 2.4s linear infinite;
+}
+
+.loader-emblem-pulse {
+    animation: loaderPulse 2s ease-in-out infinite;
+}
+
+.loader-bar-slide {
+    animation: loaderBarSlide 1.4s ease-in-out infinite;
+}
+
+/* 1. Unified Editorial Color Grading (Sovereign Warm-Navy LUT) */
+.editorial-grade {
+    filter: contrast(1.06) saturate(0.90) brightness(0.95);
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.55s ease;
+}
+
+.group:hover .editorial-grade,
+.card-zoom:hover .editorial-grade {
+    filter: contrast(1.09) saturate(1.0) brightness(1.01);
+}
+
+.editorial-tint {
+    background: linear-gradient(135deg, rgba(11, 31, 58, 0.24) 0%, rgba(184, 150, 76, 0.08) 55%, rgba(5, 14, 29, 0.34) 100%);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+}
+
+.editorial-scrim-hero {
+    background:
+        linear-gradient(180deg, rgba(5, 14, 29, 0.48) 0%, rgba(5, 14, 29, 0.14) 36%, rgba(5, 14, 29, 0.88) 100%),
+        linear-gradient(270deg, rgba(5, 14, 29, 0.90) 0%, rgba(7, 21, 40, 0.62) 48%, rgba(5, 14, 29, 0.22) 100%);
+}
+
+[dir="ltr"] .editorial-scrim-hero {
+    background:
+        linear-gradient(180deg, rgba(5, 14, 29, 0.48) 0%, rgba(5, 14, 29, 0.14) 36%, rgba(5, 14, 29, 0.88) 100%),
+        linear-gradient(90deg, rgba(5, 14, 29, 0.90) 0%, rgba(7, 21, 40, 0.62) 48%, rgba(5, 14, 29, 0.22) 100%);
+}
+
+.editorial-scrim-card {
+    background: linear-gradient(
+        180deg,
+        rgba(5, 14, 29, 0.08) 0%,
+        rgba(7, 21, 40, 0.22) 45%,
+        rgba(5, 14, 29, 0.88) 100%
+    );
+}
+
+/* 2. Dual-Layer Crossfade + Lively Alternating Ken Burns Zoom-In & Zoom-Out */
+@keyframes kenBurnsIn {
+    0% {
+        transform: scale(1.0) translate3d(0%, 0%, 0);
+    }
+    100% {
+        transform: scale(1.18) translate3d(-1.6%, -1.0%, 0);
+    }
+}
+
+@keyframes kenBurnsOut {
+    0% {
+        transform: scale(1.18) translate3d(1.6%, -1.0%, 0);
+    }
+    100% {
+        transform: scale(1.0) translate3d(0%, 0%, 0);
+    }
+}
+
+.hero-slide-layer {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.hero-slide-layer.is-active {
+    opacity: 1;
+}
+
+.hero-zoom-in {
+    animation: kenBurnsIn 7.5s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+.hero-zoom-out {
+    animation: kenBurnsOut 7.5s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+.hero-parallax-wrap {
+    will-change: transform;
+    transition: transform 0.08s linear;
+}
+
+/* 4. Category Filter Tabs — Sliding Pill Indicator & Card Entrance */
+.category-tab-rail {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px;
+    background: #F4F5F7;
+    border: 1px solid #E2E7EF;
+    border-radius: 9999px;
+}
+
+.category-tab-pill {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    border-radius: 9999px;
+    background: #0B1F3A;
+    box-shadow: 0 4px 14px rgba(11, 31, 58, 0.18);
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), width 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes filterCardIn {
+    0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.news-filter-fade {
+    animation: filterCardIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 5. Unified SVG Iconography (stroke-width 1.6) & Hover Arrow Micro-Motion */
+.ui-svg-icon {
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.icon-arrow-slide {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .icon-arrow-slide,
+button:hover > .icon-arrow-slide,
+a:hover > .icon-arrow-slide {
+    transform: translateX(-4px);
+}
+
+[dir="ltr"] .group:hover .icon-arrow-slide,
+[dir="ltr"] button:hover > .icon-arrow-slide,
+[dir="ltr"] a:hover > .icon-arrow-slide {
+    transform: translateX(4px);
+}
+
+/* 6. Adaptive Dark/Light Surface Rhythm, 1px Gold Hairline Dividers & Sovereign Watermarks */
+.editorial-divider-gold {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(90deg, rgba(184, 150, 76, 0.04) 0%, rgba(184, 150, 76, 0.48) 50%, rgba(184, 150, 76, 0.04) 100%);
+}
+
+.sovereign-watermark {
+    background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230B1F3A' stroke-width='0.75' stroke-opacity='0.045'%3E%3Cpath d='M60 6L114 60L60 114L6 60Z'/%3E%3Cpath d='M60 22L98 60L60 98L22 60Z'/%3E%3Ccircle cx='60' cy='60' r='14'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 120px 120px;
+}
+
+.sovereign-watermark-dark {
+    background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D8BC7A' stroke-width='0.75' stroke-opacity='0.07'%3E%3Cpath d='M60 6L114 60L60 114L6 60Z'/%3E%3Cpath d='M60 22L98 60L60 98L22 60Z'/%3E%3Ccircle cx='60' cy='60' r='14'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 120px 120px;
+}
+
+/* Staggered Editorial Text Reveal */
+@keyframes heroFadeUp {
+    0% { opacity: 0; transform: translateY(22px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.hero-stagger-1 { animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both; }
+.hero-stagger-2 { animation: heroFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both; }
+.hero-stagger-3 { animation: heroFadeUp 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.30s both; }
+
+/* Sovereign Lattice Pattern */
+.gov-lattice {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D8BC7A' stroke-width='0.6' stroke-opacity='0.09'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z'/%3E%3Ccircle cx='30' cy='30' r='8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.card-zoom img {
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.55s ease;
+}
+
+.card-zoom:hover img {
+    transform: scale(1.065);
+}
+
+.scroll-progress-bar {
+    position: absolute;
+    bottom: 0;
+    inset-inline-start: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #B8964C 0%, #E7CE92 55%, #B8964C 100%);
+    transition: width 0.08s linear;
+    z-index: 50;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+
+@keyframes modalPop {
+    0% { opacity: 0; transform: scale(0.96) translateY(12px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-pop {
+    animation: modalPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.fade-enter-active, .fade-leave-active { transition: opacity 0.35s ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-zoom-in, .hero-zoom-out, .hero-stagger-1, .hero-stagger-2, .hero-stagger-3, .modal-pop, .news-filter-fade {
+        animation: none !important;
+    }
+    .hero-parallax-wrap, .icon-arrow-slide { transform: none !important; }
+    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+
+/* 7. Sovereign Navbar Aesthetics, Center-Out Gold Underlines & ScrollSpy */
+.sovereign-header {
+    transition: background-color 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.sovereign-header.is-scrolled {
+    background-color: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 10px 32px rgba(7, 21, 40, 0.09);
+    border-bottom-color: rgba(184, 150, 76, 0.35);
+}
+
+.nav-link-sovereign {
+    position: relative;
+}
+
+.nav-link-sovereign::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #B8964C, #D8BC7A);
+    transform: translateX(-50%);
+    transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-sovereign:hover::after,
+.nav-link-sovereign.is-active::after {
+    width: 72%;
+}
+
+.nav-link-sovereign.is-active {
+    color: #0B1F3A;
+    font-weight: 700;
+}
+
+/* 8. Media Hub Glassmorphic Pulsing Video Play Ring */
+@keyframes playPulse {
+    0% { transform: scale(1); opacity: 0.72; }
+    100% { transform: scale(1.48); opacity: 0; }
+}
+
+.play-pulse-ring {
+    position: absolute;
+    inset: -6px;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(216, 188, 122, 0.75);
+    animation: playPulse 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* 10. API Skeleton Shimmer Loader */
+@keyframes skeletonShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+.skeleton-shimmer {
+    background: linear-gradient(90deg, #ECEEF2 25%, #F8F9FB 50%, #ECEEF2 75%);
+    background-size: 200% 100%;
+    animation: skeletonShimmer 1.45s ease-in-out infinite;
+}
+
+
+/* 11. Master Designer Polish — Luxury Glass Header, Editorial Grain, Gold Top-Reveal & Circular Scroll Ring */
+.editorial-grain {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+    background-size: 24px 24px;
+    pointer-events: none;
+}
+
+.sovereign-header-hero {
+    background: linear-gradient(180deg, rgba(5, 14, 29, 0.82) 0%, rgba(5, 14, 29, 0.42) 100%);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+}
+
+.sovereign-header-hero.is-scrolled {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(184, 150, 76, 0.35);
+    box-shadow: 0 12px 38px rgba(7, 21, 40, 0.10);
+    color: #0B1F3A;
+}
+
+.card-gold-reveal {
+    position: relative;
+}
+
+.card-gold-reveal::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #B8964C 0%, #E7CE92 50%, #B8964C 100%);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 25;
+}
+
+.card-gold-reveal:hover::before {
+    transform: scaleX(1);
+}
+
+.bento-card-lift {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.bento-card-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 22px 44px rgba(7, 21, 40, 0.11);
+    border-color: rgba(184, 150, 76, 0.55);
+}
+
+.glass-badge-gold {
+    background: rgba(5, 14, 29, 0.72);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(216, 188, 122, 0.52);
+    color: #E7CE92;
+}
+
+.portrait-frame-corner::before,
+.portrait-frame-corner::after {
+    content: '';
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-color: #B8964C;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.portrait-frame-corner::before {
+    top: 12px;
+    right: 12px;
+    border-top: 2px solid #D8BC7A;
+    border-right: 2px solid #D8BC7A;
+}
+
+.portrait-frame-corner::after {
+    bottom: 12px;
+    left: 12px;
+    border-bottom: 2px solid #D8BC7A;
+    border-left: 2px solid #D8BC7A;
+}
+
+
+/* 12. Bespoke Editorial Typography & Pure White Sovereign Navbar (Anti-Generic-AI System) */
+.font-editorial {
+    font-family: 'Amiri', Georgia, serif;
+}
+
+.navbar-pure-white {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E4DFD5;
+    color: #0A192F;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.navbar-pure-white.is-scrolled {
+    background-color: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 10px 30px rgba(10, 25, 47, 0.08);
+    border-bottom-color: rgba(160, 125, 54, 0.42);
+}
+
+.editorial-tab-rail {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    border-bottom: 1px solid #E4DFD5;
+    background: transparent;
+    padding: 0;
+}
+
+.editorial-tab-indicator {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    height: 2.5px;
+    background: #A07D36;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.arch-btn-navy {
+    background-color: #0A192F;
+    color: #FFFFFF;
+    border: 1px solid #0A192F;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.arch-btn-navy:hover {
+    background-color: #A07D36;
+    border-color: #A07D36;
+    color: #FFFFFF;
+}
+
+.arch-btn-outline {
+    background-color: #FFFFFF;
+    color: #0A192F;
+    border: 1px solid #D6CFC2;
+    transition: all 0.25s ease;
+}
+
+.arch-btn-outline:hover {
+    border-color: #0A192F;
+    background-color: #0A192F;
+    color: #FFFFFF;
+}
